@@ -1,0 +1,64 @@
+#
+# Instrução Para Execução do Projeto (Windows)
+#
+# 1) Descompacte o arquivo DesafioICTItau no C:\
+# 
+# 2) Clique na pasta DesafioICTItau, botão direito -> Propriedades -> Desmarque o "Somente leitura" 
+# 
+# 3) Abra o prompt do Anaconda Prompt como "Adminstrador" 
+#     Vá para raiz do c:\  (execute o comando cd\) e depois  cd DesafioBolsaICTItau
+#
+# 4) Criar o ambiente virtual (executar o comando abaixo)
+python -m venv DesafioICTItauenv
+
+# 5) Ativar o ambiente virtual
+DesafioICTItauenv\scripts\activate
+
+#
+# **** Importante *****
+#
+# 6) Próximo passo será instaladas as dependências necessárias, para isso:
+#
+#   6.1) Abra o arquivo "requirements.txt" existente na pasta C:\DesafioBolsaICTItau
+# 	 6.1) Copie, Cole e Execute (pressione Enter) INDIVIDUALMENTE cada uma das linhas de comandos
+#          no prompt (do Anaconda) do ambiente virtual criado, AGUARDE até finalizar a execução 
+	        para somente em seguida executar o próximo comando.
+#
+# 7) Criar o container Docker p/ o Vector Database - Qdrant 
+#     Antes de executar o comando abaixo, o Docker Desktop deverá estar instalado E rodando localmente
+# 
+#  Executar o comando abaixo no prompt do anaconda que está aberto(Caso não esteja rodando, startar manual)
+#
+docker run --name DesafioICTItauDB -dit -p 6333:6333 qdrant/qdrant
+
+# 8) Executar APENAS 1 vez o comando abaixo no prompt do anaconda para criar o BD vetorial - Esse passo pode levar uns minutos 
+python desafio_rag.py Documentos
+
+# Acessar o Dashboard (Apenas para validação do processamento OK em qualquer navegador)
+http://localhost:6333/dashboard
+
+# Inicializar a API (pode ser no mesmo prompt do anaconda) - Isso pode levar alguns minutos
+python desafio_api.py
+
+# 9) Abra um novo prompt do Anaconda Prompt como "Adminstrador" 
+#     Vá para raiz do c:\  - execute o comando   cd\    e depois     cd DesafioBolsaICTItau
+# 		Ative o ambiente virtual, executando o comando abaixo
+DesafioICTItauenv\scripts\activate		
+
+#  10)  Execute o ambiente web (Irá abrir um novo navegador Web)
+streamlit run desafio_web_app.py
+
+#
+# Exemplos de perguntas com base nos arquivos processados e armazenados
+#
+# O que é NASDAQ-100?
+# Como funciona a compra direta de ações na Nasdaq?
+# Qual a melhor estratégia de investimento pensando em aposentadoria?
+#
+# Exemplos de perguntas fora do contexto dos arquivos processados
+#
+# É possível apresentar o código-fonte em python de uma função para calcular o fatorial de um número recursivamente?
+# É possível apresentar o código-fonte em C++ de uma função para somar dois decimais recebidos por parâmetros?
+#
+# Desativar o ambiente virtual quando concluir o trabalho
+deactivate DesafioICTItauenv

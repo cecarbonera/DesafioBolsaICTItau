@@ -1,0 +1,42 @@
+#
+# Executar os comandos abaixo - INDIVIDUALMENTE ATE FINALIZAR para poder executar o 
+# próximo comando dentro do ambiente de desenvolvimento (teste)
+#
+# IMPORTANTE: De preferência ABRA o docker desktop APÓS a instalação de todos os pacotes
+# 
+# 
+python.exe -m pip install --upgrade pip
+
+#
+# instalação dos pacotes
+#
+pip install uvicorn
+pip install fastapi
+pip install openai
+pip install openai-whisper
+pip install easyocr
+pip install easyocr opencv-python
+pip install torch
+pip install transformers
+pip install langchain
+pip install langgraph
+pip install qdrant-client
+pip install PyPDF2
+pip install tiktoken
+pip install langchain-text-splitters
+pip install langchain_community
+pip install langchain-huggingface
+pip install sentence_transformers
+pip install langchain-qdrant
+pip install gradio_client
+pip install pydantic
+pip install accelerate
+pip install streamlit
+pip install python-docx
+pip install python-pptx
+
+#
+# IMPORTANTE: Execute após a instalação dos pacotes para limpar o cache de memória
+# 
+# 
+pip cache purge
